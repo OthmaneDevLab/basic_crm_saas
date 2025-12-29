@@ -15,13 +15,19 @@ class AuthController extends Controller
             'email' => 'required|email|unique:users',
             'password' => 'required|string|confirmed',
             'company_id' => 'required|exists:companies,id',
+
         ]);
+        
+        $userRole = \App\Models\Role::where('name', 'user')->first();
+
 
         $user = User::create([
             'name' => $request->name,
             'email'=> $request->email,
             'password'=> Hash::make($request->password),
             'company_id'=> $request->company_id,
+            'role_id' => $userRole->id
+
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;

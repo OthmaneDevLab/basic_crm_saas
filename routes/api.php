@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\LeadController;
+use App\Http\Controllers\API\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +32,9 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::delete('leads/{id}', [LeadController::class,'destroy'])
          ->middleware('role:admin');
 
-    
 
+
+});
+Route::middleware(['auth:sanctum'])->group(function(){
+    Route::get('dashboard', [DashboardController::class,'index']);
 });
