@@ -38,3 +38,8 @@ Route::middleware('auth:sanctum')->group(function(){
 Route::middleware(['auth:sanctum'])->group(function(){
     Route::get('dashboard', [DashboardController::class,'index']);
 });
+
+Route::middleware(['auth:sanctum', 'check.leads.limit'])->group(function () {
+    Route::post('/leads', [LeadController::class, 'store']);
+});
+
